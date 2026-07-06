@@ -1,0 +1,502 @@
+<Window x:Class="ApplicationSafety.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:controls="clr-namespace:ApplicationSafety.Controls"
+        mc:Ignorable="d"
+        Title="Fleet Safety Intelligence Platform" Height="640" Width="1800"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F7F6"
+        TextElement.Foreground="#0F172A"
+        FontFamily="Segoe UI">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="720"/>
+            <ColumnDefinition Width="1"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ════════════════════════════════════════════════════════════ -->
+        <!-- LEFT PANEL: VEHICLE DASHBOARD                                -->
+        <!-- ════════════════════════════════════════════════════════════ -->
+        <Grid Grid.Column="0" Background="#F4F7F6">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="48"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="80"/>
+            </Grid.RowDefinitions>
+
+            <!-- ── Top Status Bar ── -->
+            <Border Grid.Row="0" Background="#F8FAFC">
+                <Border.BorderBrush>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#2563EB" Offset="0"/>
+                        <GradientStop Color="#06B6D4" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.BorderBrush>
+                <Border.BorderThickness>0,0,0,1</Border.BorderThickness>
+                <Grid Margin="20,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Animated active indicator -->
+                        <Ellipse Width="6" Height="6" Margin="0,0,8,0" VerticalAlignment="Center">
+                            <Ellipse.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#2563EB" Offset="0"/>
+                                    <GradientStop Color="#06B6D4" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Ellipse.Fill>
+                            <Ellipse.Effect>
+                                <DropShadowEffect Color="#3B82F6" BlurRadius="6" ShadowDepth="0" Opacity="0.5"/>
+                            </Ellipse.Effect>
+                        </Ellipse>
+                        <TextBlock Text="VEHICLE DASHBOARD" FontSize="10" FontWeight="Bold"
+                                   Foreground="{StaticResource TextDim}" VerticalAlignment="Center"/>
+                        <Border CornerRadius="4" Padding="8,2" Margin="14,0,0,0" Background="#E2E8F0"
+                                x:Name="DriveModeBorder" Cursor="Hand">
+                            <TextBlock x:Name="DriveModeText" Text="SPORT MODE" FontSize="10" FontWeight="Bold"
+                                       Foreground="{StaticResource Accent}" VerticalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <materialDesign:PackIcon x:Name="TurnSignalLeft" Kind="ArrowLeftBold"
+                                                 Width="16" Height="16" Foreground="{StaticResource TextDim}"
+                                                 Margin="0,0,10,0" Opacity="0.3"/>
+                        <materialDesign:PackIcon x:Name="HeadlightIndicator" Kind="Lightbulb"
+                                                 Width="14" Height="14" Foreground="{StaticResource TextDim}"
+                                                 Margin="0,0,10,0"/>
+                        <materialDesign:PackIcon Kind="Bluetooth" Width="13" Height="13"
+                                                 Foreground="{StaticResource AccentLight}" Margin="0,0,10,0"/>
+                        <materialDesign:PackIcon Kind="Wifi" Width="13" Height="13"
+                                                 Foreground="{StaticResource Success}" Margin="0,0,12,0"/>
+                        <TextBlock x:Name="ClockText" Text="09:00" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextMid}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ── Main Gauge Row ── -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="148"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="160"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Gauges -->
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="18,0,0,0">
+                    <controls:GaugeCard IconKind="GasStation"
+                                        IconBrush="{StaticResource Success}"
+                                        Title="FUEL"
+                                        Value="75%"
+                                        ValueBrush="{StaticResource Success}"
+                                        Subtitle="Full"
+                                        ProgressValue="75"/>
+                    <controls:GaugeCard IconKind="Thermometer"
+                                        IconBrush="{StaticResource Warn}"
+                                        Title="ENGINE"
+                                        Value="82°C"
+                                        ValueBrush="{StaticResource Warn}"
+                                        Subtitle="Normal"
+                                        ProgressValue="40"/>
+                    <controls:GaugeCard IconKind="Battery80"
+                                        IconBrush="{StaticResource Cyan}"
+                                        Title="BATTERY"
+                                        Value="82%"
+                                        ValueBrush="{StaticResource Cyan}"
+                                        Subtitle="12.6V"
+                                        ProgressValue="82"/>
+                </StackPanel>
+
+                <!-- Center Steering/Dash Area -->
+                <Grid Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- ── Driver Monitor Camera Card ── -->
+                    <Border Grid.Row="0" Style="{StaticResource CameraPreview}" Margin="0,-30,0,10" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                        <StackPanel>
+                            <!-- Card label -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <materialDesign:PackIcon Kind="Camera" Width="12" Height="12"
+                                                         Foreground="{StaticResource Accent}" VerticalAlignment="Center"/>
+                                <TextBlock Text="DRIVER MONITOR" FontSize="9" FontWeight="Bold"
+                                           Foreground="{StaticResource TextDim}" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                                <Button x:Name="MuteButton" Width="16" Height="16" Padding="0" Background="Transparent" BorderThickness="0" Margin="8,0,0,0" Click="MuteButton_Click" Cursor="Hand" ToolTip="Toggle Audio Warnings">
+                                    <materialDesign:PackIcon x:Name="MuteIcon" Kind="VolumeHigh" Width="12" Height="12" Foreground="{StaticResource TextDim}"/>
+                                </Button>
+                            </StackPanel>
+
+                            <!-- Camera feed area -->
+                            <Border Background="#F8FAFC" CornerRadius="8" Width="108" Height="80">
+                                <Image x:Name="CameraPreviewImage" Stretch="Uniform"/>
+                            </Border>
+
+                            <!-- Safety status pill -->
+                            <Border x:Name="SafetyStatusBorder" HorizontalAlignment="Center" CornerRadius="10" Padding="10,3" Margin="0,7,0,0"
+                                    Background="{StaticResource SuccessDim}">
+                                <TextBlock x:Name="SafetyStatusText" Text="SAFE" FontSize="10" FontWeight="Bold"
+                                           Foreground="{StaticResource Success}" HorizontalAlignment="Center"/>
+                            </Border>
+
+                            <!-- Trip Score + TTC mini gauges -->
+                            <Grid Margin="0,10,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="1"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                    <TextBlock Text="TRIP SCORE" FontSize="8" FontWeight="Bold"
+                                               Foreground="{StaticResource TextDim}" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="TripScoreText" Text="100" FontSize="18" FontWeight="Black"
+                                               Foreground="{StaticResource Success}" HorizontalAlignment="Center"
+                                               Margin="0,1,0,0"/>
+                                </StackPanel>
+
+                                <Border Grid.Column="1" Background="{StaticResource CardStroke}" Margin="0,3"/>
+
+                                <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                    <TextBlock Text="TTC RISK" FontSize="8" FontWeight="Bold"
+                                               Foreground="{StaticResource TextDim}" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="TtcRiskText" Text="SAFE" FontSize="13" FontWeight="Bold"
+                                               Foreground="{StaticResource Cyan}" HorizontalAlignment="Center"
+                                               Margin="0,1,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Center Speedometer -->
+                    <Grid Grid.Row="1">
+                        <!-- Subtle outer ring glow -->
+                        <Ellipse Width="320" Height="320" Fill="Transparent">
+                        <Ellipse.Effect>
+                            <DropShadowEffect Color="#2563EB" BlurRadius="30" ShadowDepth="0" Opacity="0.04"/>
+                        </Ellipse.Effect>
+                    </Ellipse>
+
+                    <Canvas Width="300" Height="300">
+                        <!-- Track ring -->
+                        <Ellipse Canvas.Left="20" Canvas.Top="20" Width="260" Height="260"
+                                 Stroke="#F1F5F9" StrokeThickness="20" Fill="Transparent"/>
+                        <!-- Dashed accent arc -->
+                        <Ellipse Canvas.Left="20" Canvas.Top="20" Width="260" Height="260"
+                                 StrokeThickness="20" Fill="Transparent"
+                                 StrokeDashArray="2.05 2"
+                                 StrokeDashCap="Round"
+                                 RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.Stroke>
+                                <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                                    <GradientStop Color="#2563EB" Offset="0"/>
+                                    <GradientStop Color="#06B6D4" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Ellipse.Stroke>
+                            <Ellipse.RenderTransform>
+                                <RotateTransform Angle="-90"/>
+                            </Ellipse.RenderTransform>
+                            <Ellipse.Effect>
+                                <DropShadowEffect Color="#3B82F6" BlurRadius="10" ShadowDepth="0" Opacity="0.3"/>
+                            </Ellipse.Effect>
+                        </Ellipse>
+                    </Canvas>
+
+                    <!-- Speed Readout -->
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="124" FontSize="88" FontWeight="Black" HorizontalAlignment="Center">
+                            <TextBlock.Foreground>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#0F172A" Offset="0"/>
+                                    <GradientStop Color="#334155" Offset="1"/>
+                                </LinearGradientBrush>
+                            </TextBlock.Foreground>
+                        </TextBlock>
+                        <TextBlock Text="km / h" FontSize="12" HorizontalAlignment="Center"
+                                   Foreground="{StaticResource TextDim}" FontWeight="Bold"
+                                   Margin="0,-14,0,0"/>
+                    </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <!-- Right Panels: RPM + Info -->
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,16,0">
+                    <!-- RPM Card -->
+                    <Border Style="{StaticResource GaugeCard}">
+                        <StackPanel>
+                            <StackPanel Style="{StaticResource CardHeader}">
+                                <materialDesign:PackIcon Kind="Gauge" Width="16" Height="16"
+                                                         Foreground="{StaticResource AccentLight}" VerticalAlignment="Center"/>
+                                <TextBlock Text="RPM" FontSize="10" FontWeight="Bold"
+                                           Foreground="{StaticResource TextDim}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Grid HorizontalAlignment="Center" Margin="0,2,0,2">
+                                <ProgressBar Style="{StaticResource MaterialDesignCircularProgressBar}"
+                                             Value="44" Maximum="80"
+                                             Width="86" Height="86"
+                                             Foreground="{StaticResource AccentLight}"
+                                             materialDesign:TransitionAssist.DisableTransitions="True"/>
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock Text="3.5" FontSize="20" FontWeight="Bold"
+                                               HorizontalAlignment="Center" Foreground="White"/>
+                                    <TextBlock Text="×1k" FontSize="9" Foreground="{StaticResource TextDim}"
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <controls:GaugeCard IconKind="AlertOctagon"
+                                        IconBrush="{StaticResource Warn}"
+                                        Title="LIMIT"
+                                        Value="120"
+                                        ValueBrush="{StaticResource Warn}"
+                                        Subtitle="km/h zone"
+                                        ProgressValue="100"/>
+
+                    <controls:GaugeCard IconKind="RoadVariant"
+                                        IconBrush="{StaticResource Cyan}"
+                                        Title="ODO"
+                                        Value="24,871"
+                                        ValueBrush="{StaticResource TextPrimary}"
+                                        Subtitle="km"
+                                        ProgressValue="0"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- ── Bottom Gear Bar ── -->
+            <Grid Grid.Row="2">
+                <!-- Top gradient rule -->
+                <Border VerticalAlignment="Top" Height="1" HorizontalAlignment="Stretch" Margin="20,0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="Transparent" Offset="0"/>
+                            <GradientStop Color="#2563EB" Offset="0.3"/>
+                            <GradientStop Color="#06B6D4" Offset="0.7"/>
+                            <GradientStop Color="Transparent" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+
+                <Border Background="#F8FAFC" Margin="16,3,16,10" CornerRadius="14"
+                        BorderBrush="{StaticResource CardStroke}" BorderThickness="1">
+                    <Grid Margin="18,0">
+                        <controls:GearSelector x:Name="GearSelector" HorizontalAlignment="Center"/>
+                        <!-- Status Icons Row -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <materialDesign:PackIcon x:Name="TurnSignalRight" Kind="ArrowRightBold"
+                                                     Width="20" Height="20" Foreground="{StaticResource TextDim}"
+                                                     Margin="5,0" Opacity="0.3"/>
+                            <materialDesign:PackIcon Kind="Seatbelt" Width="20" Height="20"
+                                                     Foreground="{StaticResource Success}" Margin="5,0"/>
+                            <materialDesign:PackIcon Kind="CarDoor" Width="20" Height="20"
+                                                     Foreground="{StaticResource Success}" Margin="5,0"/>
+                            <materialDesign:PackIcon Kind="EngineOutline" Width="20" Height="20"
+                                                     Foreground="{StaticResource TextDim}" Margin="5,0"/>
+                            <materialDesign:PackIcon x:Name="WarningAlert" Kind="Alert"
+                                                     Width="20" Height="20" Foreground="{StaticResource Danger}"
+                                                     Margin="5,0" Visibility="Collapsed">
+                                <materialDesign:PackIcon.Effect>
+                                    <DropShadowEffect Color="#EF4444" BlurRadius="10" ShadowDepth="0" Opacity="0.8"/>
+                                </materialDesign:PackIcon.Effect>
+                            </materialDesign:PackIcon>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- DIVIDER — gradient glow line -->
+        <Border Grid.Column="1">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#2563EB" Offset="0"/>
+                    <GradientStop Color="#E2E8F0" Offset="0.5"/>
+                    <GradientStop Color="#06B6D4" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+        </Border>
+
+        <!-- ════════════════════════════════════════════════════════════ -->
+        <!-- RIGHT PANEL: INFOTAINMENT + SAFETY SIDE                     -->
+        <!-- ════════════════════════════════════════════════════════════ -->
+        <Grid Grid.Column="2" Background="#F4F7F6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="68"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="195"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ── Icon Sidebar ── -->
+            <Border Grid.Column="0" Background="#F8FAFC"
+                    BorderBrush="{StaticResource CardStroke}" BorderThickness="0,0,1,0">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,8">
+                    <!-- Active Nav Item (Music) -->
+                    <Border CornerRadius="12" Width="46" Height="46" Margin="0,5" Cursor="Hand">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#2563EB" Offset="0"/>
+                                <GradientStop Color="#06B6D4" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.Effect>
+                            <DropShadowEffect Color="#3B82F6" BlurRadius="12" ShadowDepth="0" Opacity="0.4"/>
+                        </Border.Effect>
+                        <materialDesign:PackIcon Kind="MusicNote" Width="22" Height="22"
+                                                 HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                 Foreground="White"/>
+                    </Border>
+                    <Button Style="{StaticResource NavBtn}" Width="46" Height="46" Margin="0,5" ToolTip="Navigation">
+                        <materialDesign:PackIcon Kind="Navigation" Width="20" Height="20"/>
+                    </Button>
+                    <Button Style="{StaticResource NavBtn}" Width="46" Height="46" Margin="0,5" ToolTip="Phone">
+                        <materialDesign:PackIcon Kind="Phone" Width="20" Height="20"/>
+                    </Button>
+                    <Button Style="{StaticResource NavBtn}" Width="46" Height="46" Margin="0,5" ToolTip="Fleet Safety">
+                        <materialDesign:PackIcon Kind="ShieldCar" Width="20" Height="20"/>
+                    </Button>
+                    <Button Style="{StaticResource NavBtn}" Width="46" Height="46" Margin="0,5" ToolTip="Settings">
+                        <materialDesign:PackIcon Kind="Cog" Width="20" Height="20"/>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- ── Media Player ── -->
+            <Grid Grid.Column="1" Margin="20,16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,14">
+                    <materialDesign:PackIcon Kind="MusicNoteEighth" Width="15" Height="15"
+                                             Foreground="{StaticResource Accent}" VerticalAlignment="Center"/>
+                    <TextBlock Text="NOW PLAYING" FontSize="10" FontWeight="Bold"
+                               Foreground="{StaticResource TextDim}" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Album Art + Song Info -->
+                <Grid Grid.Row="1" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Album Art -->
+                    <Border Grid.Column="0" Style="{StaticResource AlbumArt}">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#E0E7FF" Offset="0"/>
+                                <GradientStop Color="#CCFBF1" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.Effect>
+                            <DropShadowEffect Color="#94A3B8" BlurRadius="20" ShadowDepth="0" Opacity="0.2"/>
+                        </Border.Effect>
+                        <materialDesign:PackIcon Kind="MusicNote" Width="52" Height="52"
+                                                 Foreground="#3B82F6" HorizontalAlignment="Center"
+                                                 VerticalAlignment="Center" Opacity="0.7"/>
+                    </Border>
+
+                    <!-- Song Details -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="Driving into the Sunset" FontSize="19" FontWeight="Bold"
+                                   Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                        <TextBlock Text="The Synthwave Band" FontSize="13"
+                                   Foreground="{StaticResource TextMid}" Margin="0,0,0,18"/>
+
+                        <!-- Audio visualizer bars -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                            <Rectangle Width="4" Height="12" Margin="2,0" RadiusX="2" RadiusY="2">
+                                <Rectangle.Fill><SolidColorBrush Color="#8FA3FF"/></Rectangle.Fill>
+                            </Rectangle>
+                            <Rectangle Width="4" Height="22" Margin="2,0" RadiusX="2" RadiusY="2">
+                                <Rectangle.Fill><SolidColorBrush Color="#8FA3FF"/></Rectangle.Fill>
+                            </Rectangle>
+                            <Rectangle Width="4" Height="10" Margin="2,0" RadiusX="2" RadiusY="2">
+                                <Rectangle.Fill><SolidColorBrush Color="#5B6EF7"/></Rectangle.Fill>
+                            </Rectangle>
+                            <Rectangle Width="4" Height="30" Margin="2,0" RadiusX="2" RadiusY="2">
+                                <Rectangle.Fill><SolidColorBrush Color="#00D4FF"/></Rectangle.Fill>
+                            </Rectangle>
+                            <Rectangle Width="4" Height="18" Margin="2,0" RadiusX="2" RadiusY="2">
+                                <Rectangle.Fill><SolidColorBrush Color="#00D4FF"/></Rectangle.Fill>
+                            </Rectangle>
+                            <Rectangle Width="4" Height="26" Margin="2,0" RadiusX="2" RadiusY="2">
+                                <Rectangle.Fill><SolidColorBrush Color="#8FA3FF"/></Rectangle.Fill>
+                            </Rectangle>
+                            <Rectangle Width="4" Height="8" Margin="2,0" RadiusX="2" RadiusY="2">
+                                <Rectangle.Fill><SolidColorBrush Color="#5B6EF7"/></Rectangle.Fill>
+                            </Rectangle>
+                        </StackPanel>
+
+                        <!-- Genre tags -->
+                        <StackPanel Orientation="Horizontal">
+                            <Border CornerRadius="5" Padding="8,3" Margin="0,0,7,0" Background="#DBEAFE">
+                                <TextBlock Text="SYNTHWAVE" FontSize="9"
+                                           Foreground="#2563EB" FontWeight="Bold"/>
+                            </Border>
+                            <Border CornerRadius="5" Padding="8,3" Background="#CFFAFE">
+                                <TextBlock Text="ELECTRONIC" FontSize="9"
+                                           Foreground="#0891B2" FontWeight="Bold"/>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Progress + Controls -->
+                <StackPanel Grid.Row="2" Margin="0,0,0,6">
+                    <Grid Margin="0,0,0,6">
+                        <TextBlock Text="1:24" FontSize="11" Foreground="{StaticResource TextDim}" HorizontalAlignment="Left"/>
+                        <TextBlock Text="4:15" FontSize="11" Foreground="{StaticResource TextDim}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <ProgressBar Value="33" Minimum="0" Maximum="100" Style="{StaticResource SlimBar}"
+                                 Height="4" Margin="0,0,0,16"/>
+
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                            <Button Style="{StaticResource MediaBtn}">
+                                <materialDesign:PackIcon Kind="ShuffleVariant" Width="17" Height="17"/>
+                            </Button>
+                            <Button Style="{StaticResource MediaBtn}" Margin="3,0,0,0">
+                                <materialDesign:PackIcon Kind="RepeatOnce" Width="17" Height="17"/>
+                            </Button>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Button Style="{StaticResource MediaBtn}">
+                                <materialDesign:PackIcon Kind="SkipPrevious" Width="24" Height="24"/>
+                            </Button>
+                            <Button Style="{StaticResource PlayBtn}" Margin="12,0">
+                                <materialDesign:PackIcon Kind="Pause" Width="26" Height="26" Foreground="White"/>
+                            </Button>
+                            <Button Style="{StaticResource MediaBtn}">
+                                <materialDesign:PackIcon Kind="SkipNext" Width="24" Height="24"/>
+                            </Button>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                            <Button Style="{StaticResource MediaBtn}">
+                                <materialDesign:PackIcon Kind="HeartOutline" Width="17" Height="17"/>
+                            </Button>
+                            <Button Style="{StaticResource MediaBtn}" Margin="3,0,0,0">
+                                <materialDesign:PackIcon Kind="VolumeHigh" Width="17" Height="17"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+
+            <!-- ── Safety + Climate Side Panel ── -->
+            <Border Grid.Column="2" Background="#F8FAFC"
+                    BorderBrush="{StaticResource CardStroke}" BorderThickness="1,0,0,0">
+                <controls:ClimatePanel x:Name="ClimatePanel"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

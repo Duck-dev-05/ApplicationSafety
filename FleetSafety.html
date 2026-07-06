@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fleet Safety Intelligence Platform</title>
+  <meta name="description" content="Unified Fleet Dashboard for Safe Driving Score Engine, Collision Risk Monitor, and Driver Intelligence.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-color: #f4f7f6;
+      --sidebar-bg: #ffffff;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent-color: #2563eb;
+      --accent-hover: #1d4ed8;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #10b981;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    
+    body {
+      background: var(--bg-color);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+    }
+
+    /* Glassmorphism utilities */
+    .glass {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Layout */
+    .sidebar {
+      width: 280px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-right: 1px solid var(--card-border);
+      background: var(--sidebar-bg);
+      z-index: 10;
+    }
+    
+    .sidebar h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-btn:hover {
+      background: #f1f5f9;
+      color: var(--accent-color);
+      transform: translateX(4px);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-color);
+      color: white;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 32px;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    /* Tab Content */
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    h2 { font-size: 24px; margin-bottom: 8px; font-weight: 600; }
+    p.subtitle { color: var(--text-muted); margin-bottom: 24px; font-size: 14px; }
+
+    /* Dashboard Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card h3 { font-size: 16px; color: var(--text-muted); font-weight: 500; }
+    .card .value { font-size: 36px; font-weight: 700; }
+    
+    /* Tables */
+    .table-container { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 16px; border-bottom: 1px solid var(--card-border); }
+    th { color: var(--text-muted); font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+    tr:last-child td { border-bottom: none; }
+    tr { transition: background 0.2s; }
+    tr:hover { background: #f8fafc; }
+
+    /* Badges */
+    .badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge.success { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+    .badge.warning { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+    .badge.danger { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+    /* Buttons */
+    .btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn.primary { background: var(--accent-color); border: none; }
+    .btn.primary:hover { background: var(--accent-hover); }
+
+    /* Map simulation */
+    .map-container {
+      height: 500px;
+      width: 100%;
+      border-radius: 12px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_gmt.png') center/cover;
+      position: relative;
+      overflow: hidden;
+      opacity: 0.9;
+    }
+    .vehicle-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px currentColor;
+      animation: pulse 2s infinite;
+      cursor: pointer;
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(currentColor, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(currentColor, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(currentColor, 0); }
+    }
+    
+    /* Code block for JSON */
+    pre {
+      background: #f1f5f9;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      color: #334155;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <h1>FleetSafety Intel</h1>
+    <button class="nav-btn active" data-target="map">🗺️ Live Fleet Map</button>
+    <button class="nav-btn" data-target="ranking">📊 Driver Ranking</button>
+    <button class="nav-btn" data-target="behavior">🔥 Behavior Analytics</button>
+    <button class="nav-btn" data-target="collision">⚡ Collision Risk</button>
+    <button class="nav-btn" data-target="reports">📋 Trip Reports</button>
+    <button class="nav-btn" data-target="timeline">📈 Score Timeline</button>
+    <button class="nav-btn" data-target="alerts">🚨 Alert Log</button>
+    <button class="nav-btn" data-target="coaching">🤖 Coaching</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- 1. Live Fleet Map -->
+    <div id="map" class="tab-content active">
+      <h2>Live Fleet Map Dashboard</h2>
+      <p class="subtitle">Real-time location and risk status of active vehicles</p>
+      
+      <div class="grid">
+        <div class="card glass" style="grid-column: span 3;">
+          <div class="map-container" id="mapView">
+            <!-- Simulated vehicles injected here -->
+          </div>
+        </div>
+      </div>
+      
+      <div class="grid">
+        <div class="card glass">
+          <h3>Active Vehicles</h3>
+          <div class="value">42</div>
+        </div>
+        <div class="card glass">
+          <h3>High Risk Alerts</h3>
+          <div class="value" style="color: var(--danger)">3</div>
+        </div>
+        <div class="card glass">
+          <h3>Fleet Avg Safe Score</h3>
+          <div class="value" style="color: var(--success)">88/100</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Driver Ranking -->
+    <div id="ranking" class="tab-content">
+      <h2>Driver Ranking Dashboard</h2>
+      <p class="subtitle">Ranked by Safe Driving Score across the fleet</p>
+      
+      <div class="card glass table-container">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+          <div style="display: flex; gap: 8px;">
+            <button class="btn">Today</button>
+            <button class="btn">This Week</button>
+            <button class="btn active" style="border-color: var(--accent-color);">This Month</button>
+          </div>
+          <button class="btn primary">Export Report</button>
+        </div>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Driver Name</th>
+              <th>Vehicle ID</th>
+              <th>Trips</th>
+              <th>Safe Score</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="rankingTable">
+            <!-- Simulated data injected here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. Behavior Analytics -->
+    <div id="behavior" class="tab-content">
+      <h2>Driver Behavior Analytics</h2>
+      <p class="subtitle">Attention, drowsiness, and distraction trends across fleet</p>
+      
+      <div class="grid">
+        <div class="card glass" style="grid-column: span 2;">
+          <h3>Drowsiness vs Distraction Trend (Last 7 Days)</h3>
+          <canvas id="behaviorChart" height="100"></canvas>
+        </div>
+        <div class="card glass">
+          <h3>Top Distraction Types</h3>
+          <canvas id="distractionPieChart" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Collision Risk -->
+    <div id="collision" class="tab-content">
+      <h2>Collision Risk Monitor</h2>
+      <p class="subtitle">Vision-based TTC stream and near-miss log</p>
+
+      <div class="grid">
+        <div class="card glass" style="grid-column: span 2;">
+          <h3>Real-time TTC (Time-To-Collision) Stream</h3>
+          <canvas id="ttcChart" height="100"></canvas>
+        </div>
+        <div class="card glass" style="display: flex; align-items: center; justify-content: center;">
+            <div style="text-align: center;">
+                <h3 style="margin-bottom: 16px;">Latest Video Evidence</h3>
+                <div style="width: 100%; height: 160px; background: #e2e8f0; border-radius: 8px; position: relative; overflow: hidden; border: 1px solid var(--danger);">
+                    <div style="position: absolute; top: 10px; right: 10px; background: var(--danger); padding: 4px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; color: white;">TTC: 1.2s</div>
+                    <div style="position: absolute; bottom: 10px; left: 10px; font-size: 12px; color: #0f0;">Obj: Pedestrian</div>
+                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--text-muted);">[Video Playback Simulation]</div>
+                    <!-- Bounding box simulation -->
+                    <div style="position: absolute; left: 40%; top: 30%; width: 40px; height: 80px; border: 2px solid red; box-shadow: 0 0 10px red;"></div>
+                </div>
+            </div>
+        </div>
+      </div>
+
+      <div class="card glass table-container mt-4">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+            <h3>Recent Near-Miss Events (TTC < 2.5s)</h3>
+            <button class="btn" onclick="downloadCSV()">⬇ Export CSV</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Vehicle ID</th>
+              <th>Object Type</th>
+              <th>Shortest TTC</th>
+              <th>Severity</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2026-07-04 09:12:45</td>
+              <td>V-781</td>
+              <td>Pedestrian</td>
+              <td>1.2s</td>
+              <td><span class="badge danger">CRITICAL</span></td>
+              <td><button class="btn">View Clip</button></td>
+            </tr>
+            <tr>
+              <td>2026-07-04 08:44:11</td>
+              <td>V-102</td>
+              <td>Lead Vehicle</td>
+              <td>2.1s</td>
+              <td><span class="badge warning">MEDIUM</span></td>
+              <td><button class="btn">View Clip</button></td>
+            </tr>
+            <tr>
+              <td>2026-07-04 07:30:22</td>
+              <td>V-405</td>
+              <td>Obstacle</td>
+              <td>2.4s</td>
+              <td><span class="badge warning">MEDIUM</span></td>
+              <td><button class="btn">View Clip</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 5. Trip Reports -->
+    <div id="reports" class="tab-content">
+      <h2>Per-trip Score Report</h2>
+      <p class="subtitle">Total score + breakdown for each behavior</p>
+
+      <div class="grid">
+        <div class="card glass">
+          <h3>Trip: TRP-99021</h3>
+          <p>Driver: John Doe | Vehicle: V-781</p>
+          <div style="font-size: 48px; font-weight: 800; color: var(--warning); margin: 16px 0;">76 <span style="font-size: 20px; color: var(--text-muted)">/ 100</span></div>
+          <button class="btn primary" onclick="exportPDF()">Export PDF</button>
+        </div>
+        <div class="card glass" style="grid-column: span 2;">
+            <h3>Score Breakdown</h3>
+            <table>
+                <tbody>
+                    <tr><td>Base Score</td><td style="text-align: right; color: var(--success)">100</td></tr>
+                    <tr><td>Harsh Braking Events (-5)</td><td style="text-align: right; color: var(--danger)">-10</td></tr>
+                    <tr><td>Lane Departures (-2)</td><td style="text-align: right; color: var(--danger)">-6</td></tr>
+                    <tr><td>Attention Drops (-4)</td><td style="text-align: right; color: var(--danger)">-8</td></tr>
+                    <tr style="border-top: 1px solid var(--card-border); font-weight: bold;"><td>Final Score</td><td style="text-align: right; color: var(--warning)">76</td></tr>
+                </tbody>
+            </table>
+        </div>
+      </div>
+      
+      <div class="card glass">
+        <h3>REST API Endpoint Demo</h3>
+        <p class="subtitle">GET /api/score/trip/TRP-99021</p>
+        <pre>{
+  "trip_id": "TRP-99021",
+  "vehicle_id": "V-781",
+  "driver_id": "DRV-102",
+  "safe_driving_score": 76,
+  "breakdown": {
+    "harsh_braking": 2,
+    "lane_departure": 3,
+    "attention_drops": 2
+  },
+  "shortest_ttc": 1.2
+}</pre>
+      </div>
+    </div>
+
+    <!-- 6. Score Timeline -->
+    <div id="timeline" class="tab-content">
+      <h2>Score Timeline Chart</h2>
+      <p class="subtitle">Good/bad segments of the trip mapped over time</p>
+      
+      <div class="card glass mb-4">
+        <canvas id="scoreTimelineChart" height="120"></canvas>
+      </div>
+      
+      <div class="card glass mt-4">
+          <h3>Segment Analysis</h3>
+          <p class="subtitle">Segments highlighted in red correspond to urban zones with high pedestrian density.</p>
+      </div>
+    </div>
+
+    <!-- 7. Alert Log -->
+    <div id="alerts" class="tab-content">
+      <h2>Fleet-level Alert Log</h2>
+      <p class="subtitle">Most dangerous behaviors of the fleet during the period</p>
+      
+      <div class="grid">
+          <div class="card glass">
+              <h3>Top 3 Dangerous Behaviors</h3>
+              <ol style="padding-left: 20px; line-height: 1.8; color: var(--danger); font-weight: bold;">
+                  <li>Phone Distraction (42 instances)</li>
+                  <li>Late Braking / Low TTC (38 instances)</li>
+                  <li>Drowsiness / Eyes Closed (15 instances)</li>
+              </ol>
+          </div>
+          <div class="card glass" style="grid-column: span 2;">
+            <h3>Alert Stream</h3>
+            <table>
+              <tbody>
+                <tr>
+                  <td>10:05 AM</td>
+                  <td>V-112</td>
+                  <td><span class="badge danger">Phone Distraction</span></td>
+                  <td>Driver holding device. Score dropped by 8 pts.</td>
+                </tr>
+                <tr>
+                  <td>09:40 AM</td>
+                  <td>V-781</td>
+                  <td><span class="badge danger">Harsh Brake</span></td>
+                  <td>Deceleration > 0.4g. TTC was 1.2s.</td>
+                </tr>
+                <tr>
+                  <td>08:15 AM</td>
+                  <td>V-200</td>
+                  <td><span class="badge warning">Drowsiness</span></td>
+                  <td>PERCLOS > 0.15 for 3 mins.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+      </div>
+    </div>
+
+    <!-- 8. Coaching -->
+    <div id="coaching" class="tab-content">
+      <h2>Automated Post-trip Coaching Report</h2>
+      <p class="subtitle">Highlights 3 areas for improvement per driver</p>
+      
+      <div class="card glass">
+          <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 24px;">
+              <div style="width: 60px; height: 60px; border-radius: 50%; background: #475569; display: flex; align-items: center; justify-content: center; font-size: 24px;">JD</div>
+              <div>
+                  <h3 style="font-size: 20px;">John Doe</h3>
+                  <p class="subtitle" style="margin-bottom: 0;">Driver ID: DRV-102 | Last Trip Score: 76</p>
+              </div>
+              <button class="btn primary" style="margin-left: auto;">Send via Email</button>
+          </div>
+          
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+              <h3 style="color: var(--accent-color)">Areas for Improvement (LLM Generated)</h3>
+              <button class="btn" onclick="generateLLMReport()" id="btnGenerateLLM">Generate Report 🪄</button>
+          </div>
+          <div id="llmReportContainer" style="display: flex; flex-direction: column; gap: 12px;">
+              <div style="padding: 16px; background: #f8fafc; border-left: 4px solid var(--warning); border-radius: 4px;">
+                  <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Click "Generate Report" to analyze trip data using the Driver Intelligence LLM.</p>
+              </div>
+          </div>
+          
+          <h3 style="margin-top: 24px; margin-bottom: 12px; color: var(--success)">Unified Risk Integration (SHAP breakdown)</h3>
+          <div style="padding: 16px; background: #f8fafc; border-radius: 8px;">
+              <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 8px;">How your risk score was calculated for this trip:</p>
+              <div style="display: flex; width: 100%; height: 24px; border-radius: 12px; overflow: hidden; margin-bottom: 8px;">
+                  <div style="width: 40%; background: var(--success);" title="Base Safety: 40%"></div>
+                  <div style="width: 30%; background: var(--warning);" title="Road Risk: 30%"></div>
+                  <div style="width: 30%; background: var(--danger);" title="Driver State Penalty: 30%"></div>
+              </div>
+              <div style="display: flex; gap: 16px; font-size: 12px;">
+                  <span style="color: var(--success)">■ Base Safey</span>
+                  <span style="color: var(--warning)">■ Road Environment Risk</span>
+                  <span style="color: var(--danger)">■ Driver Behavior Penalty</span>
+              </div>
+          </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- App Logic -->
+  <script>
+    // Tab Switching Logic
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const tabs = document.querySelectorAll('.tab-content');
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active from all
+        navBtns.forEach(b => b.classList.remove('active'));
+        tabs.forEach(t => t.classList.remove('active'));
+        
+        // Add active to clicked
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-target');
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+    // Dummy functions for export
+    function downloadCSV() { alert('TTC Stream CSV downloaded.'); }
+    function exportPDF() { alert('Per-trip Score PDF exported.'); }
+
+    // Chart.js Globals
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.font.family = 'Inter';
+
+    // 1. Behavior Chart
+    new Chart(document.getElementById('behaviorChart'), {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [
+          {
+            label: 'Drowsiness Incidents',
+            data: [2, 1, 4, 2, 5, 8, 3],
+            borderColor: '#f59e0b',
+            tension: 0.4
+          },
+          {
+            label: 'Distraction Incidents',
+            data: [5, 8, 6, 9, 4, 3, 5],
+            borderColor: '#ef4444',
+            tension: 0.4
+          }
+        ]
+      },
+      options: { responsive: true }
+    });
+
+    // 2. Distraction Pie
+    new Chart(document.getElementById('distractionPieChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Phone', 'Radio/Climate', 'Passenger', 'Other'],
+        datasets: [{
+          data: [45, 25, 20, 10],
+          backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6', '#10b981'],
+          borderWidth: 0
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    // 3. TTC Stream Chart
+    const ttcCtx = document.getElementById('ttcChart');
+    let timeLabels = Array.from({length: 50}, (_, i) => i);
+    let ttcData = Array.from({length: 50}, () => Math.random() * 5 + 2); // Random between 2 and 7
+    ttcData[40] = 1.2; // Inject a danger event
+    
+    new Chart(ttcCtx, {
+      type: 'line',
+      data: {
+        labels: timeLabels,
+        datasets: [{
+          label: 'TTC (Seconds)',
+          data: ttcData,
+          borderColor: '#3b82f6',
+          borderWidth: 2,
+          fill: true,
+          backgroundColor: 'rgba(59, 130, 246, 0.1)',
+          pointRadius: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { min: 0, max: 8, title: { display: true, text: 'Seconds' } }
+        },
+        plugins: {
+          annotation: {
+            annotations: {
+              line1: { type: 'line', yMin: 2.5, yMax: 2.5, borderColor: 'rgb(239, 68, 68)', borderWidth: 2, borderDash: [5, 5] }
+            }
+          }
+        }
+      }
+    });
+
+    // 4. Score Timeline Chart
+    new Chart(document.getElementById('scoreTimelineChart'), {
+      type: 'line',
+      data: {
+        labels: ['0m', '10m', '20m', '30m', '40m', '50m', '60m'],
+        datasets: [{
+          label: 'Safe Driving Score',
+          data: [100, 98, 98, 85, 76, 76, 76],
+          borderColor: '#10b981',
+          segment: {
+            borderColor: ctx => ctx.p0.parsed.y < 90 ? '#ef4444' : undefined,
+          },
+          tension: 0.3
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    // Generate Map Dots
+    const mapContainer = document.getElementById('mapView');
+    for(let i=0; i<8; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'vehicle-dot';
+        dot.style.left = (Math.random() * 80 + 10) + '%';
+        dot.style.top = (Math.random() * 80 + 10) + '%';
+        
+        // Random color: mostly green, some orange, rare red
+        const rand = Math.random();
+        let color = '#10b981';
+        if (rand > 0.7) color = '#f59e0b';
+        if (rand > 0.9) color = '#ef4444';
+        
+        dot.style.color = color;
+        dot.style.backgroundColor = color;
+        dot.title = `Vehicle V-${Math.floor(Math.random()*900+100)}`;
+        mapContainer.appendChild(dot);
+    }
+
+    // Generate Ranking Table Data
+    const rankingTbody = document.getElementById('rankingTable');
+    const drivers = [
+        {name: "Sarah Jenkins", id: "V-204", trips: 45, score: 98},
+        {name: "Michael Chen", id: "V-112", trips: 38, score: 94},
+        {name: "David Smith", id: "V-305", trips: 42, score: 88},
+        {name: "John Doe", id: "V-781", trips: 29, score: 76},
+        {name: "Alice Cooper", id: "V-420", trips: 31, score: 62},
+    ];
+    
+    drivers.forEach((d, i) => {
+        let badge = '<span class="badge success">EXCELLENT</span>';
+        if (d.score < 90) badge = '<span class="badge warning">GOOD</span>';
+        if (d.score < 80) badge = '<span class="badge danger">NEEDS COACHING</span>';
+        
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>#${i+1}</td>
+            <td>${d.name}</td>
+            <td>${d.id}</td>
+            <td>${d.trips}</td>
+            <td style="font-weight: bold; color: ${d.score < 80 ? 'var(--warning)' : 'var(--success)'}">${d.score}</td>
+            <td>${badge}</td>
+        `;
+        rankingTbody.appendChild(tr);
+    });
+
+    // LLM Coaching Generation
+    async function generateLLMReport() {
+        const btn = document.getElementById('btnGenerateLLM');
+        const container = document.getElementById('llmReportContainer');
+        btn.innerText = 'Generating...';
+        btn.disabled = true;
+        
+        try {
+            const res = await fetch('http://localhost:8080/api/coaching/trip/current');
+            const data = await res.json();
+            
+            if (data && data.coaching_points && data.coaching_points.length > 0) {
+                container.innerHTML = '';
+                data.coaching_points.forEach((point, i) => {
+                    const div = document.createElement('div');
+                    div.style = 'padding: 16px; background: #f8fafc; border-left: 4px solid var(--accent-color); border-radius: 4px;';
+                    div.innerHTML = `<strong>Point ${i+1}</strong><p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">${point}</p>`;
+                    container.appendChild(div);
+                });
+            } else {
+                container.innerHTML = '<p style="color: var(--danger)">Failed to parse report from LLM.</p>';
+            }
+        } catch(e) {
+            container.innerHTML = `<p style="color: var(--danger)">Error connecting to local API: ${e.message}</p>`;
+        } finally {
+            btn.innerText = 'Generate Report 🪄';
+            btn.disabled = false;
+        }
+    }
+
+  </script>
+</body>
+</html>

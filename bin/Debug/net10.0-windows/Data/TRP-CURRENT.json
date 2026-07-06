@@ -1,0 +1,74 @@
+{
+  "trip_id": "TRP-CURRENT",
+  "vehicle_id": "V-001",
+  "driver_id": "DRV-001",
+  "safe_driving_score": 82,
+  "breakdown": {
+    "harsh_braking": 2,
+    "lane_departure": 0,
+    "attention_drops": 8
+  },
+  "shortest_ttc": 2.0894341055727477,
+  "score_timeline": [
+    {
+      "timestamp": 1783312441,
+      "event_type": "NearMiss",
+      "points_deducted": 1,
+      "current_score": 99
+    },
+    {
+      "timestamp": 1783312441,
+      "event_type": "Drowsiness",
+      "points_deducted": 2,
+      "current_score": 97
+    },
+    {
+      "timestamp": 1783312443,
+      "event_type": "Drowsiness",
+      "points_deducted": 2,
+      "current_score": 95
+    },
+    {
+      "timestamp": 1783312444,
+      "event_type": "Drowsiness",
+      "points_deducted": 2,
+      "current_score": 93
+    },
+    {
+      "timestamp": 1783312446,
+      "event_type": "Drowsiness",
+      "points_deducted": 2,
+      "current_score": 91
+    },
+    {
+      "timestamp": 1783312448,
+      "event_type": "Drowsiness",
+      "points_deducted": 2,
+      "current_score": 89
+    },
+    {
+      "timestamp": 1783312449,
+      "event_type": "Drowsiness",
+      "points_deducted": 2,
+      "current_score": 87
+    },
+    {
+      "timestamp": 1783312449,
+      "event_type": "NearMiss",
+      "points_deducted": 1,
+      "current_score": 86
+    },
+    {
+      "timestamp": 1783312451,
+      "event_type": "Drowsiness",
+      "points_deducted": 2,
+      "current_score": 84
+    },
+    {
+      "timestamp": 1783312452,
+      "event_type": "Drowsiness",
+      "points_deducted": 2,
+      "current_score": 82
+    }
+  ]
+}

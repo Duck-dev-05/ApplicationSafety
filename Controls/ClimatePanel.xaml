@@ -1,0 +1,147 @@
+<UserControl x:Class="ApplicationSafety.Controls.ClimatePanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="195">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Gradient accent top bar -->
+        <Border Grid.Row="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#5B6EF7" Offset="0"/>
+                    <GradientStop Color="#00D4FF" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+        </Border>
+
+        <!-- Scrollable content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+            <StackPanel Margin="12,16,12,16" VerticalAlignment="Top">
+
+
+
+                <!-- ── CLIMATE Section Header ── -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,12">
+                    <materialDesign:PackIcon Kind="AirConditioner" Width="14" Height="14"
+                                             Foreground="{StaticResource Cyan}" VerticalAlignment="Center"/>
+                    <TextBlock Text="CLIMATE" FontSize="10" FontWeight="Bold"
+                               Foreground="{StaticResource TextDim}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- ── Temperature Ring ── -->
+                <Grid HorizontalAlignment="Center" Margin="0,0,0,14">
+                    <Ellipse Width="100" Height="100" Stroke="#1E2538" StrokeThickness="7" Fill="Transparent"/>
+                    <Ellipse Width="87" Height="87" StrokeThickness="2.5" Fill="#10141F">
+                        <Ellipse.Stroke>
+                            <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                                <GradientStop Color="#5B6EF7" Offset="0"/>
+                                <GradientStop Color="#00D4FF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Ellipse.Stroke>
+                        <Ellipse.Effect>
+                            <DropShadowEffect Color="#5B6EF7" BlurRadius="20" ShadowDepth="0" Opacity="0.45"/>
+                        </Ellipse.Effect>
+                    </Ellipse>
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock x:Name="TempText" Text="22°" FontSize="28" FontWeight="Black"
+                                   HorizontalAlignment="Center" Foreground="White"/>
+                        <TextBlock Text="C" FontSize="11" Foreground="{StaticResource TextDim}"
+                                   HorizontalAlignment="Center" Margin="0,-4,0,0"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- ── Temp Buttons ── -->
+                <Grid Margin="0,0,0,14" HorizontalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Style="{StaticResource AcBtn}" Width="42" Height="34">
+                        <materialDesign:PackIcon Kind="Minus" Width="14" Height="14"/>
+                    </Button>
+                    <Button Grid.Column="2" Style="{StaticResource AcBtn}" Width="42" Height="34">
+                        <materialDesign:PackIcon Kind="Plus" Width="14" Height="14"/>
+                    </Button>
+                </Grid>
+
+                <!-- ── Fan Speed ── -->
+                <TextBlock Text="FAN SPEED" Style="{StaticResource SectionLabel}"
+                           HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,14">
+                    <Border Width="14" Height="26" CornerRadius="4" Margin="2,0">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+                                <GradientStop Color="#5B6EF7" Offset="0"/>
+                                <GradientStop Color="#8FA3FF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border Width="14" Height="32" CornerRadius="4" Margin="2,0">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+                                <GradientStop Color="#5B6EF7" Offset="0"/>
+                                <GradientStop Color="#00D4FF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border Width="14" Height="20" CornerRadius="4" Margin="2,0">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+                                <GradientStop Color="#5B6EF7" Offset="0"/>
+                                <GradientStop Color="#8FA3FF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Border Width="14" Height="16" CornerRadius="4" Background="#1E2538" Margin="2,0"/>
+                    <Border Width="14" Height="16" CornerRadius="4" Background="#1E2538" Margin="2,0"/>
+                </StackPanel>
+
+                <!-- ── A/C Toggle ── -->
+                <Border CornerRadius="10" Padding="12,8" HorizontalAlignment="Center" Cursor="Hand" Margin="0,0,0,14">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#5B6EF7" Offset="0"/>
+                            <GradientStop Color="#00BFDB" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border.Effect>
+                        <DropShadowEffect Color="#5B6EF7" BlurRadius="16" ShadowDepth="0" Opacity="0.45"/>
+                    </Border.Effect>
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Snowflake" Width="14" Height="14"
+                                                 Foreground="White" VerticalAlignment="Center"/>
+                        <TextBlock Text="A/C ON" FontSize="12" FontWeight="Bold"
+                                   Foreground="White" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- ── Seat Heat ── -->
+                <TextBlock Text="SEAT HEAT" Style="{StaticResource SectionLabel}"
+                           HorizontalAlignment="Center" Margin="0,0,0,7"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Border CornerRadius="8" Padding="7,5" Margin="4,0" Background="{StaticResource WarnDim}" Cursor="Hand"
+                            BorderBrush="{StaticResource Warn}" BorderThickness="1">
+                        <materialDesign:PackIcon Kind="SeatReclineExtra" Width="22" Height="22"
+                                                 Foreground="{StaticResource Warn}"/>
+                    </Border>
+                    <Border CornerRadius="8" Padding="7,5" Margin="4,0" Background="#1E2538" Cursor="Hand"
+                            BorderBrush="{StaticResource CardStroke}" BorderThickness="1">
+                        <materialDesign:PackIcon Kind="SeatReclineNormal" Width="22" Height="22"
+                                                 Foreground="{StaticResource TextDim}"/>
+                    </Border>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

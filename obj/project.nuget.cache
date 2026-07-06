@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "dgSpecHash": "GODE7gz+G2Q=",
+  "success": true,
+  "projectFilePath": "D:\\Code\\Hackathon\\ApplicationSafety\\ApplicationSafety\\ApplicationSafety.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Admin\\.nuget\\packages\\google.protobuf\\3.21.3\\google.protobuf.3.21.3.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\materialdesigncolors\\5.3.2\\materialdesigncolors.5.3.2.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\materialdesignthemes\\5.3.2\\materialdesignthemes.5.3.2.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\mediapipe.net\\0.9.2\\mediapipe.net.0.9.2.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\mediapipe.net.framework.protobuf\\0.9.1\\mediapipe.net.framework.protobuf.0.9.1.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\microsoft.xaml.behaviors.wpf\\1.1.77\\microsoft.xaml.behaviors.wpf.1.1.77.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\opencvsharp4\\4.9.0.20240103\\opencvsharp4.4.9.0.20240103.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\opencvsharp4.extensions\\4.9.0.20240103\\opencvsharp4.extensions.4.9.0.20240103.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\opencvsharp4.runtime.win\\4.9.0.20240103\\opencvsharp4.runtime.win.4.9.0.20240103.nupkg.sha512",
+    "C:\\Users\\Admin\\.nuget\\packages\\system.speech\\10.0.9\\system.speech.10.0.9.nupkg.sha512"
+  ],
+  "logs": []
+}

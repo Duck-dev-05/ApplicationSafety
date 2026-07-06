@@ -1,0 +1,68 @@
+<UserControl x:Class="ApplicationSafety.Controls.GaugeCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="100" d:DesignWidth="148">
+
+    <Border x:Name="CardRoot" CornerRadius="12" Margin="0,0,0,10" Cursor="Hand"
+            BorderBrush="#1E2538" BorderThickness="1">
+        <Border.Background>
+            <SolidColorBrush x:Name="CardBgBrush" Color="#171C2A"/>
+        </Border.Background>
+        <Border.Triggers>
+            <EventTrigger RoutedEvent="Border.MouseEnter">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <ColorAnimation Storyboard.TargetName="CardBgBrush"
+                                        Storyboard.TargetProperty="Color"
+                                        To="#1E2538" Duration="0:0:0.15"/>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+            <EventTrigger RoutedEvent="Border.MouseLeave">
+                <BeginStoryboard>
+                    <Storyboard>
+                        <ColorAnimation Storyboard.TargetName="CardBgBrush"
+                                        Storyboard.TargetProperty="Color"
+                                        To="#171C2A" Duration="0:0:0.2"/>
+                    </Storyboard>
+                </BeginStoryboard>
+            </EventTrigger>
+        </Border.Triggers>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left accent bar -->
+            <Border Grid.Column="0" CornerRadius="12,0,0,12">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#5B6EF7" Offset="0"/>
+                        <GradientStop Color="#00D4FF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+
+            <!-- Card content -->
+            <StackPanel Grid.Column="1" Margin="12,12,14,12">
+                <StackPanel Style="{StaticResource CardHeader}">
+                    <materialDesign:PackIcon x:Name="Icon" Width="16" Height="16" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TitleText" Text="TITLE" FontSize="10" FontWeight="Bold"
+                               Foreground="{StaticResource TextDim}" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+                <ProgressBar x:Name="ProgressBar" Minimum="0" Maximum="100" Style="{StaticResource SlimBar}"/>
+                <Grid Margin="0,6,0,0">
+                    <TextBlock x:Name="ValueText" Text="0" FontSize="17" FontWeight="Bold" HorizontalAlignment="Left"/>
+                    <TextBlock x:Name="SubtitleText" Text="Subtitle" FontSize="11"
+                               Foreground="{StaticResource TextDim}" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

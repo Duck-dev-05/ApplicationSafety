@@ -1,0 +1,16 @@
+Successfully started Python process with ID: 11360
+[Python Error] Traceback (most recent call last):
+[Python Error]   File "D:\Code\Hackathon\ApplicationSafety\ApplicationSafety\vision_worker.py", line 1, in <module>
+[Python Error]     import cv2
+[Python Error] ModuleNotFoundError: No module named 'cv2'
+Successfully started Python process with ID: 17820
+[Python Error] Traceback (most recent call last):
+[Python Error]   File "D:\Code\Hackathon\ApplicationSafety\ApplicationSafety\vision_worker.py", line 1, in <module>
+[Python Error]     import cv2
+[Python Error] ModuleNotFoundError: No module named 'cv2'
+Successfully started Python process with ID: 22896
+[Python Error] Traceback (most recent call last):
+[Python Error]   File "D:\Code\Hackathon\ApplicationSafety\ApplicationSafety\vision_worker.py", line 1, in <module>
+[Python Error]     import cv2
+[Python Error] ModuleNotFoundError: No module named 'cv2'
+Successfully started Python process with ID: 596

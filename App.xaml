@@ -1,0 +1,264 @@
+<Application x:Class="ApplicationSafety.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ApplicationSafety"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <materialDesign:BundledTheme BaseTheme="Light" PrimaryColor="Blue" SecondaryColor="Teal" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- COLOR PALETTE — Premium Light Fleet Theme       -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <SolidColorBrush x:Key="BgDeep"       Color="#F4F7F6"/>
+            <SolidColorBrush x:Key="BgBase"       Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="PanelBg"      Color="#F8FAFC"/>
+            <SolidColorBrush x:Key="CardBg"        Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="CardBgHover"   Color="#F1F5F9"/>
+            <SolidColorBrush x:Key="CardStroke"    Color="#E2E8F0"/>
+
+            <!-- Accent — Blue to Teal -->
+            <SolidColorBrush x:Key="Accent"        Color="#2563EB"/>
+            <SolidColorBrush x:Key="AccentLight"   Color="#60A5FA"/>
+            <SolidColorBrush x:Key="AccentGlow"    Color="#3B82F6"/>
+            <SolidColorBrush x:Key="Cyan"          Color="#0891B2"/>
+            <SolidColorBrush x:Key="CyanDim"       Color="#06B6D4"/>
+
+            <!-- Status -->
+            <SolidColorBrush x:Key="Warn"          Color="#F59E0B"/>
+            <SolidColorBrush x:Key="WarnDim"       Color="#D97706"/>
+            <SolidColorBrush x:Key="Danger"        Color="#EF4444"/>
+            <SolidColorBrush x:Key="DangerDim"     Color="#DC2626"/>
+            <SolidColorBrush x:Key="Success"       Color="#10B981"/>
+            <SolidColorBrush x:Key="SuccessDim"    Color="#059669"/>
+
+            <!-- Text -->
+            <SolidColorBrush x:Key="TextPrimary"   Color="#0F172A"/>
+            <SolidColorBrush x:Key="TextMid"       Color="#475569"/>
+            <SolidColorBrush x:Key="TextDim"       Color="#64748B"/>
+            <SolidColorBrush x:Key="Divider"       Color="#E2E8F0"/>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- GRADIENTS                                       -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#2563EB" Offset="0"/>
+                <GradientStop Color="#06B6D4" Offset="1"/>
+            </LinearGradientBrush>
+
+            <LinearGradientBrush x:Key="AccentGradientVertical" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#2563EB" Offset="0"/>
+                <GradientStop Color="#06B6D4" Offset="1"/>
+            </LinearGradientBrush>
+
+            <LinearGradientBrush x:Key="DangerGradient" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#EF4444" Offset="0"/>
+                <GradientStop Color="#F97316" Offset="1"/>
+            </LinearGradientBrush>
+
+            <LinearGradientBrush x:Key="WarnGradient" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#F59E0B" Offset="0"/>
+                <GradientStop Color="#FBBF24" Offset="1"/>
+            </LinearGradientBrush>
+
+            <LinearGradientBrush x:Key="SuccessGradient" StartPoint="0,0" EndPoint="1,0">
+                <GradientStop Color="#10B981" Offset="0"/>
+                <GradientStop Color="#34D399" Offset="1"/>
+            </LinearGradientBrush>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- BUTTON STYLES                                   -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <Style x:Key="NavBtn" TargetType="Button">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Foreground" Value="#475569"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="10" Margin="4,3">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#F1F5F9"/>
+                                    <Setter Property="Foreground" Value="#2563EB"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="MediaBtn" TargetType="Button">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Foreground" Value="#94A3B8"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="50" Width="42" Height="42">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#F1F5F9"/>
+                                    <Setter Property="Foreground" Value="#2563EB"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="PlayBtn" TargetType="Button">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" Width="58" Height="58" CornerRadius="29">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#2563EB" Offset="0"/>
+                                        <GradientStop Color="#06B6D4" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#3B82F6" BlurRadius="12" ShadowDepth="0" Opacity="0.4"/>
+                                </Border.Effect>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Opacity" Value="0.82"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="AcBtn" TargetType="Button">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                <Setter Property="Foreground" Value="#2563EB"/>
+                <Setter Property="Background" Value="#FFFFFF"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="10,6">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#F8FAFC"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#2563EB"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- PROGRESS BAR STYLES                             -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <Style x:Key="SlimBar" TargetType="ProgressBar">
+                <Setter Property="Height" Value="4"/>
+                <Setter Property="Background" Value="#F1F5F9"/>
+                <Setter Property="Foreground" Value="{StaticResource AccentGradient}"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ProgressBar">
+                            <Border CornerRadius="2" Background="{TemplateBinding Background}">
+                                <Border x:Name="PART_Track" CornerRadius="2">
+                                    <Rectangle x:Name="PART_Indicator" HorizontalAlignment="Left">
+                                        <Rectangle.Fill>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                <GradientStop Color="#2563EB" Offset="0"/>
+                                                <GradientStop Color="#06B6D4" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Rectangle.Fill>
+                                    </Rectangle>
+                                </Border>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- ═══════════════════════════════════════════════ -->
+            <!-- LAYOUT / CARD STYLES                            -->
+            <!-- ═══════════════════════════════════════════════ -->
+            <Style x:Key="GaugeCard" TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource CardBg}"/>
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="Padding" Value="16,14"/>
+                <Setter Property="Margin" Value="0,0,0,10"/>
+                <Setter Property="BorderBrush" Value="{StaticResource CardStroke}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
+
+            <Style x:Key="AlertCard" TargetType="Border" BasedOn="{StaticResource GaugeCard}">
+                <Setter Property="BorderBrush" Value="{StaticResource Danger}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
+
+            <Style x:Key="CardHeader" TargetType="StackPanel">
+                <Setter Property="Orientation" Value="Horizontal"/>
+                <Setter Property="Margin" Value="0,0,0,10"/>
+            </Style>
+
+            <Style x:Key="GearText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="22"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="{StaticResource TextDim}"/>
+                <Setter Property="Margin" Value="12,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="AlbumArt" TargetType="Border">
+                <Setter Property="Width" Value="155"/>
+                <Setter Property="Height" Value="155"/>
+                <Setter Property="CornerRadius" Value="14"/>
+                <Setter Property="Margin" Value="0,0,20,0"/>
+            </Style>
+
+            <Style x:Key="CameraPreview" TargetType="Border">
+                <Setter Property="Background" Value="#FFFFFF"/>
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="Padding" Value="8"/>
+                <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
+
+            <Style x:Key="SectionLabel" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="9"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="{StaticResource TextDim}"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="StatusChip" TargetType="Border">
+                <Setter Property="CornerRadius" Value="20"/>
+                <Setter Property="Padding" Value="10,4"/>
+                <Setter Property="Background" Value="#F1F5F9"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
